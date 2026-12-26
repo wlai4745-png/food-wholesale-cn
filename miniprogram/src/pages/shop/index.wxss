@@ -1,0 +1,25 @@
+.login { margin-top: 64rpx; padding: 44rpx 34rpx; }
+.code { margin-top: 40rpx; height: 92rpx; padding: 0 26rpx; border-radius: 14rpx; background: #f3f6fa; }
+.head { padding: 28rpx 30rpx; color: white; background: linear-gradient(106deg,#125fe4,#2979f8); }
+.address { margin-top: 6rpx; color: #deeaff; }
+button.license { border: 1px solid rgba(255,255,255,.62); font-size: 23rpx; padding: 8rpx 16rpx; border-radius: 24rpx; }
+.bar { position: sticky; top: 0; z-index: 2; padding: 20rpx 26rpx 0; background: white; }
+.search { background: #f1f5fa; border-radius: 16rpx; height: 74rpx; padding: 0 24rpx; }
+.search input { padding-left: 16rpx; height: 72rpx; }
+.filters button { font-size: 28rpx; padding: 22rpx 0 16rpx; margin-right: 48rpx; border-bottom: 6rpx solid transparent; color: #62748e; }
+.filters .on { color: #125fe4; font-weight: 600; border-bottom-color: #125fe4; }
+.filters .link { margin: 0; font-size: 25rpx; color: #125fe4; }
+.product { padding: 22rpx 28rpx 26rpx; }
+.photo { width: 86rpx; height: 86rpx; border-radius: 14rpx; margin-right: 20rpx; }
+.product .link { padding: 8rpx 0 8rpx 12rpx; font-size: 24rpx; }
+.product .line { margin-top: 14rpx; padding-top: 12rpx; }
+.options { display: flex; }
+.unit { flex: 1; }
+.unit + .unit { padding-left: 34rpx; border-left: 1px solid #edf0f5; }
+.unit .price { margin-right: 8rpx; font-size: 32rpx; }
+.unit .step { margin-top: 8rpx; width: 246rpx; }
+.foot { text-align: center; }
+.mask { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 10; background: rgba(9,27,59,.5); }
+.sheet { position: absolute; bottom: 0; left: 0; right: 0; padding: 32rpx 32rpx calc(44rpx + env(safe-area-inset-bottom)); background: white; border-radius: 30rpx 30rpx 0 0; }
+.label { height: 58vh; }
+.label image { width: 100%; margin-top: 22rpx; }

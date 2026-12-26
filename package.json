@@ -1,0 +1,12 @@
+{
+  "name": "food-wholesale-cn",
+  "private": true,
+  "scripts": {
+    "test": "node --test miniprogram/tests/client.test.js",
+    "qa:menus": "node qa/browser.cjs menus clerk",
+    "qa:desk": "node qa/browser.cjs deskcheck"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

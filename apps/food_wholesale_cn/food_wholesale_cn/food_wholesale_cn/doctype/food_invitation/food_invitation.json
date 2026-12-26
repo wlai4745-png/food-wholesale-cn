@@ -1,0 +1,41 @@
+{
+ "doctype": "DocType",
+ "name": "Food Invitation",
+ "module": "Food Wholesale CN",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "field_order": [
+  "customer",
+  "expires_at",
+  "consumed"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "label": "customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "search_index": 1
+  },
+  {
+   "fieldname": "expires_at",
+   "label": "expires at",
+   "fieldtype": "Datetime",
+   "search_index": 0
+  },
+  {
+   "fieldname": "consumed",
+   "label": "consumed",
+   "fieldtype": "Check",
+   "search_index": 0
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "allow_rename": 0,
+ "modified": "2026-12-26 08:00:00.000000"
+}

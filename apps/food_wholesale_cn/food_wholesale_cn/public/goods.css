@@ -1,0 +1,66 @@
+/* Native dialogs keep the editor in place while inspecting goods and history. */
+body.food-desk .fd-party {
+  display:flex; flex-wrap:wrap; gap:6px 20px; align-items:center; width:100%; text-align:left;
+  border:1px solid #d7e7fb; border-radius:6px; background:#f1f7ff; color:#354f72;
+  margin:6px 0 10px; padding:7px 12px; font-size:13px;
+}
+body.food-desk .fd-party strong { margin-left:auto; color:#145bce; }
+body.food-desk .fd-party:hover { border-color:#82b1f7; }
+body.food-desk .fd-tools { display:inline-flex; align-items:center; gap:8px; margin:0 8px 5px 0; }
+body.food-desk .fd-tools input,body.food-desk .fd-panel input {
+  color:#192f51; background:#fff; border:1px solid #cdd9e8; border-radius:5px; padding:0 9px; height:30px;
+}
+body.food-desk .fd-tools input:focus,body.food-desk .fd-panel input:focus { outline:2px solid #9bbdf5; }
+body.food-desk dialog.fd-panel {
+  position:fixed; inset:0; padding:0; width:min(1040px,94vw); margin:auto; max-height:90vh;
+  border:0; border-radius:12px; color:#162d4f; background:white; font-size:13px;
+  box-shadow:0 24px 90px #12345625; overflow:auto;
+}
+body.food-desk dialog.fd-panel::backdrop { background:rgba(17,38,70,.38); }
+body.food-desk .fd-panel header,body.food-desk .fd-panel footer,body.food-desk .fd-picker-query {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; border-bottom:1px solid #e6ecf4;
+}
+body.food-desk .fd-panel header { font-size:17px; }
+body.food-desk .fd-panel header button { font-size:22px; width:30px; height:30px; line-height:1; background:white; border:none; }
+body.food-desk .fd-picker-query input { width:min(390px,58%); height:34px; }
+body.food-desk .fd-picker-main { display:flex; min-height:280px; max-height:55vh; }
+body.food-desk .fd-picker-main nav { background:#f4f7fc; flex:0 0 138px; overflow:auto; padding:8px; }
+body.food-desk .fd-picker-main nav button {
+  display:block; margin-bottom:4px; border:none; border-radius:5px; padding:9px;
+  width:100%; text-align:left; color:#31496b; background:transparent;
+}
+body.food-desk .fd-picker-main nav button:hover { background:#e7efff; }
+body.food-desk .fd-picker-main nav button[aria-pressed=true] { background:#1864db; color:#fff; }
+body.food-desk .fd-picker-table { flex:1; overflow:auto; }
+body.food-desk .fd-picker-table table { width:100%; border-collapse:collapse; white-space:nowrap; font-variant-numeric:tabular-nums; }
+body.food-desk .fd-picker-table th,body.food-desk .fd-picker-table td { padding:8px; text-align:right; border-bottom:1px solid #e7edf7; }
+body.food-desk .fd-picker-table th { position:sticky; top:0; background:#f4f7fc; font-size:12px; color:#536687; }
+body.food-desk .fd-picker-table tr:hover { background:#f6faff; }
+body.food-desk .fd-picker-table tr > :first-child { text-align:left; padding-left:15px; }
+body.food-desk .fd-picker-table tr > :last-child { padding-right:16px; }
+body.food-desk .fd-picker-table small { display:block; font-size:12px; color:#64738a; }
+body.food-desk .fd-picker-table input { width:75px; text-align:right; }
+body.food-desk .fd-picker-table input:disabled {
+  background:#f3f6fa; border-color:#e4eaf2; text-align:center; cursor:not-allowed;
+}
+body.food-desk .fd-picker-table .fd-unit { display:inline-block; min-width:1em; margin-left:5px; color:#536687; }
+body.food-desk .fd-picker-table input:invalid { border-color:#d63045; }
+body.food-desk .fd-picker-table p { padding:25px; text-align:center; }
+body.food-desk .fd-panel footer { border-top:1px solid #e6ecf4; border-bottom:none; }
+body.food-desk dialog.fd-ledger {
+  margin:0 0 0 auto; width:min(430px,96vw); height:100dvh; max-height:100dvh; border-radius:10px 0 0 10px;
+  animation:fd-slide .18s ease-out;
+}
+@keyframes fd-slide { from {transform:translateX(80px);opacity:0} }
+body.food-desk .fd-ledger section { margin:16px; padding:18px; color:#145bce; background:#eef5ff; border-radius:8px; }
+body.food-desk .fd-ledger section h3 { color:#1d3558; font-size:17px; margin:0 0 15px; }
+body.food-desk .fd-ledger section strong { display:block; font-size:24px; }
+body.food-desk .fd-ledger-list { padding:0 18px; }
+body.food-desk .fd-ledger-list article { padding:13px 0; border-top:1px solid #e3e9f0; }
+body.food-desk .fd-ledger-list article div { display:flex; justify-content:space-between; gap:4px; overflow-wrap:anywhere; }
+body.food-desk .fd-ledger-list article b,body.food-desk .fd-ledger-list article span { white-space:nowrap; }
+body.food-desk .fd-ledger-list article div + div { color:#637794; margin-top:5px; font-size:12px; }
+@media(max-width:720px) {
+  body.food-desk .fd-picker-main nav { flex-basis:92px; }
+  body.food-desk .fd-tools input { width:135px; }
+}

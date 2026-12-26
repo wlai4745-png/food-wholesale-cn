@@ -1,0 +1,48 @@
+<view class="empty muted" wx:if="{{loading}}">正在核对订单状态…</view>
+<view class="empty" wx:elif="{{error}}">
+  <view class="muted">{{error}}</view>
+  <button class="secondary" bindtap="refresh">重新加载</button>
+</view>
+<block wx:elif="{{order}}">
+  <view class="panel status">
+    <view class="between">
+      <view class="title">{{order.status}}</view>
+      <button class="link" bindtap="refresh">刷新状态</button>
+    </view>
+    <view wx:if="{{order.status === '待接单'}}" class="muted sub">已收到订货，请等待门店接单后再到店。</view>
+    <block wx:if="{{order.status === '待提货'}}">
+      <view wx:if="{{order.code}}" class="ticket">
+        <view>到店出示提货码</view>
+        <view class="digits">{{order.code}}</view>
+        <view class="small">仅向门店核销人员出示，请勿转发</view>
+      </view>
+      <view wx:else class="warning sub">尚未获取提货码，请刷新或联系店员。</view>
+      <view class="muted sub">到店结算，如需取消请联系门店。</view>
+    </block>
+    <view class="line strong">{{order.date}} {{order.slot}}自提</view>
+    <view class="sub">{{company}}</view>
+    <view class="muted">{{address || '自提地址请向店员确认'}}</view>
+  </view>
+  <view class="panel">
+    <view class="strong">订货明细</view>
+    <view class="line" wx:for="{{order.items}}" wx:key="index">
+      <view class="between">
+        <text class="grow">{{item.name}}</text>
+        <text class="price">¥{{item.amount}}</text>
+      </view>
+      <view class="muted">¥{{item.rate}} / {{item.uom}} × {{item.qty}}{{item.uom}}</view>
+    </view>
+    <view class="line between"><view>订单金额</view><view class="amount">¥{{order.total}}</view></view>
+  </view>
+  <view class="panel muted">
+    <view class="between"><text>订货客户</text><text>{{customer}}</text></view>
+    <view class="between sub"><text>订单编号</text><text user-select="{{true}}">{{order.id}}</text></view>
+    <view class="between sub"><text>下单时间</text><text>{{order.time}}</text></view>
+  </view>
+</block>
+<view class="bottom-space"></view>
+<view class="dock between">
+  <button class="outline" bindtap="orders">我的订单</button>
+  <button class="secondary" wx:if="{{order.status === '待接单'}}" disabled="{{saving}}" bindtap="cancel">取消订货</button>
+  <button class="primary" wx:elif="{{order}}" disabled="{{saving}}" bindtap="again">再来一单</button>
+</view>

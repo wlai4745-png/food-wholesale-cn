@@ -1,0 +1,15 @@
+[project]
+name = "food_wholesale_cn"
+version = "0.1.0"
+description = "Chinese food wholesale counter and pickup for ERPNext"
+authors = [{name="Food Wholesale CN"}]
+requires-python = ">=3.14"
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.60.0,<17.0.0"
+erpnext = ">=16.64.1,<17.0.0"

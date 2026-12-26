@@ -1,0 +1,52 @@
+<import src="../../lib/quantity.wxml"/>
+<view wx:if="{{preview}}" class="notice">游客预览 · 可体验选货和自提时间，无法提交</view>
+<view wx:if="{{loading || error || !count}}" class="empty">
+  <view class="strong">{{loading ? '正在核对商品和价格…' : (error || '购物车里还没有商品')}}</view>
+  <button wx:if="{{error}}" class="secondary space" bindtap="refresh">重新核对</button>
+  <button wx:elif="{{!loading}}" class="secondary space" bindtap="shop">去选购</button>
+</view>
+<block wx:else>
+  <view class="panel">
+    <view class="between"><view class="title">到店自提</view><text class="tag">线下结算</text></view>
+    <view class="strong space">{{company}}</view>
+    <view class="muted">{{address || '自提地址请向店员确认'}}</view>
+    <view class="line between">
+      <view>自提日期</view>
+      <picker mode="selector" range="{{days}}" range-key="label" value="{{dayIndex}}" disabled="{{sending}}" bindchange="chooseDate">
+        <view class="date">{{label}}　›</view>
+      </picker>
+    </view>
+    <view class="row space">
+      <button wx:for="{{slots}}" wx:key="*this" data-slot="{{item}}" class="slot {{slot === item ? 'selected' : ''}}" bindtap="chooseSlot">{{item}}</button>
+    </view>
+    <view class="muted small sub">请按门店营业时间取货，接单后可查看提货码。</view>
+  </view>
+  <view class="panel">
+    <view class="between">
+      <view class="strong">已选 {{count}} 种商品</view>
+      <button class="link" bindtap="clearCart">清空</button>
+    </view>
+    <view class="line" wx:for="{{rows}}" wx:key="key">
+      <view class="between">
+        <text class="grow strong">{{item.name}}</text>
+        <text class="price">¥{{item.amount}}</text>
+      </view>
+      <view class="between sub">
+        <text class="muted">¥{{item.price}} / {{item.uom}}</text>
+        <template is="quantity" data="{{index:item.index, uom:item.uom, qty:item.qty, locked:sending}}" />
+      </view>
+    </view>
+    <button class="secondary space" disabled="{{sending}}" bindtap="shop">＋ 继续选购</button>
+  </view>
+  <view class="panel between">
+    <text class="muted">订货客户</text><text>{{customer}}</text>
+  </view>
+  <view class="bottom-space"></view>
+  <view class="dock between">
+    <view class="grow">
+      <view class="muted small">到店应付</view>
+      <view class="amount">¥{{total}}</view>
+    </view>
+    <button class="primary" disabled="{{preview || !slot || sending}}" loading="{{sending}}" bindtap="submit">{{preview ? '预览不可提交' : (slot ? '提交订货' : '请选择时段')}}</button>
+  </view>
+</block>

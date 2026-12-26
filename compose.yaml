@@ -1,0 +1,94 @@
+name: food-wholesale-cn
+x-app: &app
+  image: frappe/erpnext:v16.64.1
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - logs:/home/frappe/frappe-bench/logs
+    - ./apps/food_wholesale_cn:/home/frappe/frappe-bench/apps/food_wholesale_cn:ro
+  environment: &app-env
+    PYTHONPATH: /home/frappe/frappe-bench/apps/food_wholesale_cn
+    PYTHONDONTWRITEBYTECODE: "1"
+    TZ: Asia/Shanghai
+services:
+  db:
+    image: mariadb:11.8
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --skip-character-set-client-handshake, --innodb-snapshot-isolation=OFF]
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:?run configure.ps1 first}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 4s
+      timeout: 5s
+      retries: 20
+  redis-cache:
+    image: redis:7.4-alpine
+  redis-queue:
+    image: redis:7.4-alpine
+    volumes:
+      - queue-data:/data
+  init:
+    <<: *app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
+    environment:
+      <<: *app-env
+      DB_PASSWORD: ${DB_PASSWORD:?run configure.ps1 first}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?run configure.ps1 first}
+    entrypoint: [bash, -ec]
+    command:
+      - |
+        ls -1 apps > sites/apps.txt
+        bench set-config -g db_host db
+        bench set-config -gp db_port 3306
+        bench set-config -g redis_cache redis://redis-cache:6379
+        bench set-config -g redis_queue redis://redis-queue:6379
+        bench set-config -g redis_socketio redis://redis-queue:6379
+        bench set-config -gp socketio_port 9000
+        bench set-config -g webserver_host backend
+        bench set-config -gp webserver_port 8000
+        bench set-config -g chromium_path /usr/lib/chromium/chromium-headless-shell
+        if [ ! -f sites/food.localhost/site_config.json ]; then
+          bench new-site --mariadb-user-host-login-scope='%' --admin-password="$$ADMIN_PASSWORD" --db-root-username=root --db-root-password="$$DB_PASSWORD" --install-app erpnext --set-default food.localhost
+        fi
+        bench --site food.localhost install-app food_wholesale_cn
+  backend:
+    <<: *app
+    depends_on:
+      init:
+        condition: service_completed_successfully
+  worker:
+    <<: *app
+    command: bench worker --queue short,default,long
+    depends_on: [backend]
+  scheduler:
+    <<: *app
+    command: bench schedule
+    depends_on: [backend]
+  websocket:
+    <<: *app
+    command: node /home/frappe/frappe-bench/apps/frappe/socketio.js
+    depends_on: [backend]
+  frontend:
+    <<: *app
+    command: nginx-entrypoint.sh
+    depends_on: [backend, websocket]
+    ports:
+      - "127.0.0.1:18169:8080"
+    environment:
+      BACKEND: backend:8000
+      SOCKETIO: websocket:9000
+      FRAPPE_SITE_NAME_HEADER: food.localhost
+      NGINX_LISTEN_PORT: "8080"
+      CLIENT_MAX_BODY_SIZE: 20m
+volumes:
+  sites:
+  logs:
+  db-data:
+  queue-data:

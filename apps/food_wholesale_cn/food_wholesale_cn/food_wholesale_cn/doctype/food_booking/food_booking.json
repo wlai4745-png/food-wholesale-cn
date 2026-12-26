@@ -1,0 +1,83 @@
+{
+ "doctype": "DocType",
+ "name": "Food Booking",
+ "module": "Food Wholesale CN",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "field_order": [
+  "customer",
+  "status",
+  "pickup_date",
+  "pickup_slot",
+  "pickup_code",
+  "payload_json",
+  "total",
+  "order_ref",
+  "invoice"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "label": "customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "search_index": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "status",
+   "fieldtype": "Data",
+   "search_index": 1
+  },
+  {
+   "fieldname": "pickup_date",
+   "label": "pickup date",
+   "fieldtype": "Date",
+   "search_index": 0
+  },
+  {
+   "fieldname": "pickup_slot",
+   "label": "pickup slot",
+   "fieldtype": "Data",
+   "search_index": 0
+  },
+  {
+   "fieldname": "pickup_code",
+   "label": "pickup code",
+   "fieldtype": "Data",
+   "search_index": 0
+  },
+  {
+   "fieldname": "payload_json",
+   "label": "payload json",
+   "fieldtype": "Long Text",
+   "search_index": 0
+  },
+  {
+   "fieldname": "total",
+   "label": "total",
+   "fieldtype": "Currency",
+   "search_index": 0
+  },
+  {
+   "fieldname": "order_ref",
+   "label": "order ref",
+   "fieldtype": "Data",
+   "search_index": 0
+  },
+  {
+   "fieldname": "invoice",
+   "label": "invoice",
+   "fieldtype": "Data",
+   "search_index": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "allow_rename": 0,
+ "modified": "2026-12-26 08:00:00.000000"
+}

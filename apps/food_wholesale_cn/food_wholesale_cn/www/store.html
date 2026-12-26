@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#145bce">
+  <meta name="format-detection" content="telephone=no">
+  <title>销售开单 · 食品批发</title>
+  <style>{% include "food_wholesale_cn/www/store.css" %}</style>
+</head>
+<body>
+  <div id="app">
+    <header id="head">
+      <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#1864db"/>
+        <path d="M7 12 18 6.5 29 12 18 17.5Z" fill="white"/>
+        <path d="M7 14.5 17 19.5V30L7 24.5Z" fill="#97d3ff"/>
+        <path d="M29 14.5 19 19.5V30L29 24.5Z" fill="#fff"/>
+      </svg><span id="company">食品批发</span></div>
+      <nav aria-label="门店业务" id="nav"></nav>
+      <button id="account" data-act="account" class="bare"></button>
+    </header>
+    <main id="page" aria-live="polite"><div class="empty">正在连接门店…</div></main>
+    <noscript>开单需要启用 JavaScript，请检查浏览器设置。</noscript>
+  </div>
+  <div id="shade" hidden>
+    <section id="modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="mt"></section>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <div id="paper"></div>
+  <script>window.csrf_token = {{ csrf_token | tojson }};</script>
+  <script>{% include "food_wholesale_cn/www/store.js" %}</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/shop/index",
+    "pages/orders/index",
+    "pages/checkout/index",
+    "pages/detail/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "批发订货",
+    "backgroundColor": "#f3f6fa",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#677994",
+    "selectedColor": "#125fe4",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/shop/index", "text": "选购商品" },
+      { "pagePath": "pages/orders/index", "text": "我的订单" }
+    ]
+  },
+  "networkTimeout": { "request": 15000 },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

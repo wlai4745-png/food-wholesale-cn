@@ -1,0 +1,34 @@
+{
+ "doctype": "DocType",
+ "name": "Food Identity",
+ "module": "Food Wholesale CN",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "field_order": [
+  "customer",
+  "disabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "label": "customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "search_index": 1
+  },
+  {
+   "fieldname": "disabled",
+   "label": "disabled",
+   "fieldtype": "Check",
+   "search_index": 0
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "allow_rename": 0,
+ "modified": "2026-12-26 08:00:00.000000"
+}

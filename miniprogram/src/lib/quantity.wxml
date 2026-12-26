@@ -1,0 +1,7 @@
+<template name="quantity">
+  <view class="step">
+    <button aria-label="减少{{uom}}" disabled="{{locked || !qty}}" data-index="{{index}}" data-uom="{{uom}}" data-delta="-1" bindtap="editQuantity">−</button>
+    <input aria-label="{{uom}}数" type="number" disabled="{{locked}}" maxlength="4" value="{{qty}}" select-all="{{true}}" data-index="{{index}}" data-uom="{{uom}}" bindblur="editQuantity" />
+    <button class="add" aria-label="增加{{uom}}" disabled="{{locked || qty >= 9999}}" data-index="{{index}}" data-uom="{{uom}}" data-delta="1" bindtap="editQuantity">+</button>
+  </view>
+</template>

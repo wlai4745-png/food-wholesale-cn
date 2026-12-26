@@ -1,0 +1,82 @@
+{
+ "doctype": "DocType",
+ "name": "Food Event",
+ "module": "Food Wholesale CN",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "field_order": [
+  "fingerprint",
+  "action",
+  "actor",
+  "recorded",
+  "invoice",
+  "ref_invoice",
+  "payment_mode",
+  "total",
+  "business_day"
+ ],
+ "fields": [
+  {
+   "fieldname": "fingerprint",
+   "label": "fingerprint",
+   "fieldtype": "Data",
+   "search_index": 0
+  },
+  {
+   "fieldname": "action",
+   "label": "action",
+   "fieldtype": "Data",
+   "search_index": 0
+  },
+  {
+   "fieldname": "actor",
+   "label": "actor",
+   "fieldtype": "Data",
+   "search_index": 1
+  },
+  {
+   "fieldname": "recorded",
+   "label": "recorded",
+   "fieldtype": "Long Text",
+   "search_index": 0
+  },
+  {
+   "fieldname": "invoice",
+   "label": "invoice",
+   "fieldtype": "Data",
+   "search_index": 1
+  },
+  {
+   "fieldname": "ref_invoice",
+   "label": "ref invoice",
+   "fieldtype": "Data",
+   "search_index": 1
+  },
+  {
+   "fieldname": "payment_mode",
+   "label": "payment mode",
+   "fieldtype": "Data",
+   "search_index": 0
+  },
+  {
+   "fieldname": "total",
+   "label": "total",
+   "fieldtype": "Currency",
+   "search_index": 0
+  },
+  {
+   "fieldname": "business_day",
+   "label": "business day",
+   "fieldtype": "Date",
+   "search_index": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "allow_rename": 0,
+ "modified": "2026-12-26 08:00:00.000000"
+}

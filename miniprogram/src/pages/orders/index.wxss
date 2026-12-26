@@ -1,0 +1,4 @@
+.nav { position: sticky; top: 0; padding: 0 30rpx; background: white; }
+.nav button { padding: 26rpx 4rpx 20rpx; font-size: 27rpx; color: #62748e; border-bottom: 6rpx solid transparent; }
+.nav .active { color: #125fe4; font-weight: 600; border-bottom-color: #125fe4; }
+.waiting { color: #a95008; background: #fff0d9; }

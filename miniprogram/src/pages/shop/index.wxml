@@ -1,0 +1,86 @@
+<import src="../../lib/quantity.wxml"/>
+<view wx:if="{{preview}}" class="notice">游客预览 · 商品和价格为示例，无法提交订货</view>
+<view wx:if="{{invite}}" class="panel login">
+  <view class="tag">客户专用</view>
+  <view class="title space">首次订货，绑定门店账户</view>
+  <view class="muted sub">请向店员索取一次性绑定码。绑定后可查看自己的客户价和订单。</view>
+  <form bindsubmit="bindCustomer">
+    <input class="code" name="invite" placeholder="输入一次性绑定码" maxlength="64" />
+    <view class="warning sub" wx:if="{{error}}">{{error}}</view>
+    <button class="primary space" form-type="submit" loading="{{loading}}" disabled="{{loading}}">绑定并进入</button>
+  </form>
+</view>
+<view wx:elif="{{!ready}}" class="empty">
+  <view class="strong">{{loading ? '正在打开订货单…' : '暂时无法打开门店'}}</view>
+  <view wx:if="{{error}}" class="muted">{{error}}</view>
+  <button wx:if="{{!loading}}" class="secondary" bindtap="load">重新加载</button>
+</view>
+<block wx:else>
+  <view class="head">
+    <view class="between">
+      <view class="title grow clamp">{{company}}</view>
+      <button class="license" bindtap="license">资质公示 ›</button>
+    </view>
+    <view class="sub small clamp">{{customer}}　·　到店自提　·　线下结算</view>
+    <view class="small address" wx:if="{{address}}">{{address}}</view>
+  </view>
+  <view class="bar">
+    <view class="search row">
+      <icon type="search" size="17" color="#7c8fa7" />
+      <input class="grow" value="{{keyword}}" bindinput="search" placeholder="搜品名、货号、助记码" confirm-type="search" />
+      <button wx:if="{{keyword}}" class="link" bindtap="reset">清除</button>
+    </view>
+    <view class="row filters">
+      <button class="{{!frequent ? 'on' : ''}}" bindtap="reset">全部商品</button>
+      <button class="{{frequent ? 'on' : ''}}" bindtap="frequent">常购</button>
+      <view class="grow"></view>
+      <button wx:if="{{hasLast}}" class="link" bindtap="useLast">照上单买 ›</button>
+    </view>
+  </view>
+  <view wx:if="{{error}}" class="notice" bindtap="load">{{error}} · 点击重试</view>
+  <view wx:if="{{!rows.length}}" class="empty">
+    <view class="strong">{{keyword ? '没有匹配的商品' : (frequent ? '还没有常购记录' : '门店暂未上架商品')}}</view>
+    <button wx:if="{{keyword || frequent}}" class="secondary space" bindtap="reset">查看全部</button>
+  </view>
+  <view class="panel product" wx:for="{{rows}}" wx:key="code">
+    <view class="row" data-index="{{item.index}}" bindtap="showProduct">
+      <image wx:if="{{item.image}}" class="photo" src="{{item.image}}" mode="aspectFill" lazy-load="{{true}}" />
+      <view class="grow">
+        <view class="strong">{{item.name}}</view>
+        <view class="muted small">{{item.code}}　·　{{item.spec}}</view>
+      </view>
+      <text class="link">食品标签 ›</text>
+    </view>
+    <view class="line muted" wx:if="{{!item.units.length}}">价格待确认，请联系店员</view>
+    <view class="line muted" wx:elif="{{!item.stocked}}">暂时缺货</view>
+    <view wx:else class="line options">
+      <view class="unit" wx:for="{{item.units}}" wx:for-item="unit" wx:key="uom">
+        <view class="row"><text class="price">¥{{unit.price}}</text><text class="muted"> / {{unit.uom}}</text></view>
+        <template is="quantity" data="{{index:item.index, uom:unit.uom, qty:unit.qty, locked:loading}}" />
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{more}}" class="muted foot">上拉查看更多商品</view>
+  <view class="bottom-space"></view>
+  <view class="dock between">
+    <view class="grow" bindtap="review">
+      <view class="muted small">购物车 · 已选 {{count}} 种</view>
+      <view class="amount">¥{{total}}</view>
+    </view>
+    <button class="primary" disabled="{{!count || loading}}" bindtap="review">核对订货单 ›</button>
+  </view>
+</block>
+<view class="mask" wx:if="{{detail}}" bindtap="close" catchtouchmove="keepOpen">
+  <view class="sheet" catchtap="keepOpen">
+    <view class="between">
+      <text class="title">食品标签</text>
+      <button class="link" bindtap="close">关闭</button>
+    </view>
+    <scroll-view class="label" scroll-y="{{true}}">
+      <view class="strong space">{{detail.name}}</view>
+      <view class="muted">{{detail.code}}　·　{{detail.spec}}</view>
+      <image wx:if="{{detail.image}}" src="{{detail.image}}" mode="widthFix" bindtap="zoom" />
+      <view class="pre space">{{detail.label || '暂无文字标签，请向门店核实商品包装信息。'}}</view>
+    </scroll-view>
+  </view>
+</view>

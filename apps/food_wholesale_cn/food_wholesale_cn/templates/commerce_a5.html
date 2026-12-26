@@ -1,0 +1,57 @@
+<style>
+@page { size: A5 landscape; margin: 7mm 8mm; }
+@media screen { .print-format:has(.a5-cn) {padding:7mm!important;width:208mm!important} }
+.print-format { font-family: "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;
+  width:194mm!important;max-width:100%!important; min-height:0!important; padding:0!important; margin:0 auto!important;
+  color:#101010!important; background:white; font-size:10pt!important; line-height:1.4; }
+.a5-cn {margin:0; color:#111; font-size:10pt}
+.a5-cn h1,.a5-cn h2 {text-align:center;color:#101010;margin:0}
+.a5-cn h1 {font-size:16pt;font-weight:700}
+.a5-cn h2 {font-size:13pt;letter-spacing:.25em;margin:1mm 0 3mm}
+.a5-cn table {border-collapse:collapse;width:100%;table-layout:fixed;font-size:9.5pt;margin:2mm 0}
+.a5-cn thead {display:table-header-group}
+.a5-cn tr,.a5-cn .settlement {break-inside:avoid;page-break-inside:avoid}
+.a5-cn th,.a5-cn td {padding:1.1mm 1.5mm!important;border:.25mm solid #222!important;word-break:break-word;color:#111!important;vertical-align:middle!important}
+.a5-cn th {text-align:center;font-weight:600}
+.a5-cn .num {text-align:right}
+.a5-cn .mid {text-align:center}
+.a5-cn .pair {display:flex;gap:3mm;justify-content:space-between;margin:1mm 0}
+.a5-cn .pair span {flex:1}
+.a5-cn .pair span:last-child {flex:0 0 39%}
+.a5-cn .sign {display:flex;justify-content:space-between;margin-top:6mm;padding-right:28mm}
+@media print {html,body,.print-format-gutter {margin:0!important;padding:0!important;background:white!important} .print-format {box-shadow:none!important}}
+</style>
+{% macro price(n) %}{{ "{:,.2f}".format(n or 0) }}{% endmacro %}
+{% macro staff(user) %}{{ ((frappe.utils.get_fullname(user) or user) if user else "—") | e }}{% endmacro %}
+{% set total = doc.rounded_total or doc.grand_total or 0 %}
+{% set due = doc.outstanding_amount if doc.docstatus == 1 else (total - (doc.paid_amount or 0) - (doc.total_advance or 0)) %}
+{% set debt = customer_debt(doc.customer, doc.company) %}
+{% set warehouses = doc.items | map(attribute="warehouse") | select | unique | list %}
+<div class="a5-cn">
+<h1>{{ doc.company | e }}</h1>
+<h2>销售送货单{% if doc.is_return %}（退货）{% endif %}{% if doc.docstatus == 0 %} · 草稿{% elif doc.docstatus == 2 %} · 已作废{% endif %}</h2>
+<div class="pair"><span>单号　{{ doc.name | e }}</span><span>日期　{{ doc.posting_date }}</span></div>
+<div class="pair"><span>客户　{{ (doc.customer_name or doc.customer) | e }}</span><span>电话　{{ (doc.contact_mobile or doc.contact_phone or "—") | e }}</span></div>
+<div>仓库　{{ (warehouses | join("、") or doc.set_warehouse or "—") | e }}</div>
+<table><colgroup><col style="width:6%"><col style="width:29%"><col style="width:8%"><col style="width:9%"><col style="width:13%"><col style="width:14%"><col style="width:21%"></colgroup>
+<thead><tr><th>序号</th><th>商品名称 / 规格</th><th>单位</th><th>数量</th><th>单价</th><th>金额</th><th>备注</th></tr></thead>
+<tbody>
+{% for r in doc.items %}
+<tr><td class="mid">{{ loop.index }}</td>
+<td>{{ (r.item_name or r.item_code) | e }}{% if r.uom != r.stock_uom %} · {{ "%g"|format(r.conversion_factor or 1) }}{{ r.stock_uom|e }}/{{ r.uom|e }}{% endif %}
+{% set lots = delivery_lots(r) %}{% if lots %}<br><small>{{ lots|e }}</small>{% endif %}</td>
+<td class="mid">{{ r.uom|e }}</td><td class="num">{{ "%g"|format(r.qty) }}</td><td class="num">{{ price(r.rate) }}</td><td class="num">{{ price(r.amount) }}</td><td>{{ (r.custom_food_note or "")|e }}</td></tr>
+{% endfor %}
+<tr><td colspan="4"><b>合计数量　</b>
+{% set units = doc.items|groupby("uom") %}
+{% for unit, rows in (units|selectattr("grouper","equalto","箱")|list + units|rejectattr("grouper","equalto","箱")|list) %}{{ "%g"|format(rows|sum(attribute="qty")) }}{{ unit|e }}　{% endfor %}</td>
+<td class="num" colspan="3"><b>小写金额　{{ doc.currency|e }} {{ price(total) }}</b></td></tr>
+</tbody></table>
+<div class="settlement">
+{% if doc.currency=="CNY" %}<b>人民币大写　{{ rmb_upper(total) }}</b>{% endif %}
+{% if doc.docstatus != 2 %}
+<div class="pair"><span>本单应收　{{ price(total) }}　　已收 / 抵扣　{{ price(total-due) }}　　未收　{{ price(due) }}</span>
+<span>{% if debt is not none %}客户累计欠款　¥{{ price(debt) }}{% endif %}</span></div>
+{% endif %}
+<div class="sign"><span>制单人　{{ staff(doc.owner) }}</span><span>经手人　{{ staff(doc.custom_food_handler or doc.owner) }}</span><span>客户签收　____________</span></div>
+</div></div>

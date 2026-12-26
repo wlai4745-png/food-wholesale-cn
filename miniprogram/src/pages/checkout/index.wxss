@@ -1,0 +1,4 @@
+.date { color: #125fe4; padding: 8rpx 0 8rpx 36rpx; font-weight: 600; }
+button.slot { flex: 1; padding: 18rpx 0; border: 1px solid #e0e6f0; border-radius: 16rpx; color: #455974; }
+button.slot + button.slot { margin-left: 18rpx; }
+button.selected { background: #edf4ff; border-color: #125fe4; color: #125fe4; font-weight: 600; }

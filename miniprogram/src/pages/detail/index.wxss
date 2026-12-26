@@ -1,0 +1,11 @@
+.ticket {
+  margin: 28rpx 0;
+  border-radius: 20rpx;
+  padding: 28rpx 16rpx;
+  text-align: center;
+  background: #edf4ff;
+  color: #1a57bc;
+}
+.digits { margin: 4rpx 0; font-size: 72rpx; font-weight: 700; letter-spacing: 10rpx; }
+.ticket .small { color: #51709c; }
+.status .title { color: #125fe4; }

@@ -1,0 +1,33 @@
+<view wx:if="{{!ready}}" class="empty">
+  <view class="strong">{{preview ? '游客预览' : '请先登录门店'}}</view>
+  <view class="muted">{{preview ? '预览不生成订单或提货码。' : '绑定客户后，可以查看本账户的订货记录。'}}</view>
+  <button class="secondary" bindtap="shop">{{preview ? '浏览示例商品' : '返回选购页'}}</button>
+</view>
+<block wx:else>
+  <view class="between nav">
+    <button wx:for="{{filters}}" wx:key="*this" class="{{filter === item ? 'active' : ''}}" data-filter="{{item}}" bindtap="filter">{{item}}</button>
+  </view>
+  <view wx:if="{{loading}}" class="empty muted">读取订单中…</view>
+  <view wx:elif="{{error}}" class="empty">
+    <view class="muted">{{error}}</view>
+    <button class="secondary" bindtap="refresh">重新加载</button>
+  </view>
+  <view wx:elif="{{!rows.length}}" class="empty">
+    <view class="strong">暂无{{filter === '全部' ? '' : filter}}订单</view>
+    <button class="secondary space" bindtap="shop">去选购</button>
+  </view>
+  <view wx:else class="list">
+    <view wx:for="{{rows}}" wx:key="id" class="panel" data-id="{{item.id}}" bindtap="open">
+      <view class="between">
+        <view class="strong">{{item.date}} {{item.slot}}自提</view>
+        <view class="tag {{item.status === '待接单' ? 'waiting' : ''}}">{{item.status}}</view>
+      </view>
+      <view class="clamp space">{{item.description}}</view>
+      <view class="muted small sub">{{item.id}}</view>
+      <view class="line between">
+        <text class="price strong">¥{{item.total}}</text>
+        <text class="link">{{item.status === '待提货' ? '查看提货码' : '订单详情'}} ›</text>
+      </view>
+    </view>
+  </view>
+</block>

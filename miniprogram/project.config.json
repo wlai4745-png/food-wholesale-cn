@@ -1,0 +1,16 @@
+{
+  "description": "食品批发 · 微信订货与到店自提",
+  "projectname": "food-wholesale-cn",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "src/",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "minifyWXSS": true,
+    "minifyWXML": true
+  }
+}

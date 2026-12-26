@@ -1,0 +1,50 @@
+body.food-desk .fd-actions,
+body.food-desk .fd-filters {
+  display:flex; flex-wrap:wrap; align-items:center; gap:5px;
+  padding:7px 12px; background:#fff; border-bottom:1px solid var(--food-line);
+}
+body.food-desk .fd-actions button,
+body.food-desk .fd-filters button {
+  background:#fff; color:#294467; font-size:13px; line-height:26px;
+  border:1px solid var(--food-line); border-radius:5px; padding:0 10px; white-space:nowrap;
+}
+body.food-desk .fd-actions button.fd-primary { color:white; background:#1864db; border-color:#1864db }
+body.food-desk .fd-actions button.fd-primary:hover { color:white; background:#145bce }
+body.food-desk .fd-actions button:hover,
+body.food-desk .fd-filters button:hover { background:#f0f6ff; color:#145bce }
+body.food-desk .fd-actions small { margin-left:auto; font-size:12px; color:var(--food-muted) }
+body.food-desk .fd-filters { justify-content:space-between }
+body.food-desk .fd-filters > div { display:flex; gap:2px; flex-wrap:wrap }
+body.food-desk .fd-filters button { border-color:transparent; padding:0 8px }
+body.food-desk .fd-filters button[aria-pressed=true] { color:#145bce; background:#e7f1ff; font-weight:600 }
+body.food-desk .fd-filters button:disabled,body.food-desk .fd-actions button:disabled { opacity:.6 }
+body.food-desk .fd-bill-total,body.food-desk .fd-list-total {
+  display:flex; align-items:center; gap:18px; padding:5px 10px; color:#526989;
+  background:#eef5ff; border-radius:6px; font-size:12px; flex-wrap:wrap;
+  font-variant-numeric:tabular-nums;
+}
+body.food-desk .fd-bill-total > span,body.food-desk .fd-list-total > span {
+  display:inline-flex; gap:7px; align-items:baseline; white-space:nowrap;
+}
+body.food-desk .fd-bill-total b,body.food-desk .fd-list-total b { font-size:14px; color:#163865; font-weight:650 }
+body.food-desk .fd-list-total > span:last-child b { color:#9a4c0b }
+body.food-desk .no-result:has(.fd-list-total) { flex-direction:column; gap:12px }
+/* Frappe's card normally clips with overflow:hidden, which becomes the
+   scrollport for sticky descendants. clip preserves the page scrollport. */
+body.food-desk .layout-main-section.frappe-card.fd-has-total { overflow:clip }
+body.food-desk .fd-bill-total {
+  position:sticky; bottom:0; z-index:6; border-top:1px solid #c7daf8;
+  padding:9px 16px; background:#f4f8ff; min-height:46px; border-radius:0;
+  box-shadow:0 -4px 12px #153a7610;
+}
+body.food-desk .fd-bill-total > span:first-child { margin-right:auto; min-width:0; flex:1 1 8em }
+body.food-desk .fd-bill-total > span:first-child b { overflow:hidden; text-overflow:ellipsis; max-width:30vw }
+body.food-desk .fd-bill-total > span:nth-child(2) b { font-size:16px; color:#145bce }
+@media(max-width:900px) {
+  body.food-desk .fd-bill-total,body.food-desk .fd-list-total { gap:3px 10px; padding:5px 8px }
+  body.food-desk .fd-actions small { display:none }
+  body.food-desk .list-paging-area:has(.fd-list-total) { flex-wrap:wrap; gap:6px; height:auto }
+}
+@media print {
+  body.food-desk :is(.fd-actions,.fd-bill-total,.fd-filters,.fd-list-total) { display:none!important }
+}

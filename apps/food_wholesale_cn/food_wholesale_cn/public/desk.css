@@ -1,0 +1,89 @@
+/* Local Desk only. The retail website and print pages do not load this file. */
+body.food-desk {
+ --food-blue:#1864db; --food-line:#dfe6f0; --food-muted:#60738d;
+ --primary:#1864db; --primary-color:#1864db; --blue-500:#1864db;
+ --bg-color:#f2f5fa; --control-bg:#f5f8fc; --border-color:#e1e7ef;
+ --font-stack:Inter,"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+ color:#152b49; font-size:13px;
+}
+.food-desk .btn-primary {background:#1864db!important;border-color:#1864db!important;color:#fff!important}
+.food-desk .btn-primary:hover {background:#145bce!important}
+.food-desk .btn,.food-desk .form-control {font-size:13px}
+.food-desk .indicator-pill {font-weight:600}
+.food-desk .indicator-pill.green {background:#d8f6e8;color:#006b43}
+.food-desk .indicator-pill.red {background:#ffe2e2;color:#ad2929}
+.food-desk .indicator-pill.orange {background:#ffedd5;color:#98470e}
+.food-desk .body-sidebar .standard-sidebar-item.selected {background:#e7f0ff;color:#145bce}
+.food-desk .body-sidebar .selected .sidebar-item-label {color:#145bce;font-weight:650}
+.food-desk .body-sidebar .section-item .sidebar-item-label {font-size:13px;color:#304761;font-weight:700}
+.food-desk .body-sidebar .standard-sidebar-item {min-height:31px}
+.food-desk .body-sidebar .sidebar-item-label {font-size:13px}
+.food-desk .layout-main-section {border-color:var(--food-line)}
+.food-desk .fd-no-sales-tax .form-section:has(.frappe-control[data-fieldname="taxes"]):not(:has(.grid-body .grid-row)) {display:none!important}
+@media(min-width:992px){
+ .food-desk .page-container .container,.food-desk .page-container .page-body,.food-desk .page-head .container,.food-desk .form-layout {max-width:none!important;width:100%}
+ .food-desk .form-layout .form-section .section-body {padding:6px 0;max-width:none!important}
+ .food-desk .form-layout .form-section .section-head {max-width:none!important}
+ .food-desk .fd-has-total .form-section:has([data-fieldname="items"],[data-fieldname="update_stock"]) .section-head {display:none}
+ .food-desk .fd-has-total .form-section:has(.frappe-control[data-fieldname="custom_food_handler"]) .frappe-control:not([data-fieldtype="Check"]) .form-group {margin-bottom:4px}
+ .food-desk .fd-has-total .frappe-control[data-fieldname="items"]>.control-label {display:none}
+ .food-desk .fd-has-total .card-section:has([data-fieldname="update_stock"]) .section-body {padding-block:2px}
+ .food-desk .fd-has-total .grid-custom-buttons:has(.fd-tools) {padding:0 0 3px}
+ .food-desk .fd-has-total .grid-body .grid-row .static-area {min-height:30px}
+ .food-desk .fd-has-total .form-section:has([data-fieldname="custom_food_handler"]) .frappe-control:is([data-fieldname="customer"],[data-fieldname="supplier"],[data-fieldname="custom_food_handler"],[data-fieldname="posting_date"],[data-fieldname="due_date"],[data-fieldname="posting_time"],[data-fieldname="naming_series"],[data-fieldname="remarks"]) > .form-group {display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center}
+ .food-desk .fd-has-total .form-section .frappe-control>.form-group>.clearfix>.control-label {white-space:nowrap}
+ .food-desk .fd-has-total .form-section .frappe-control>.form-group>.help-box:empty {display:none}
+ .food-desk .layout-main-section:has(.fd-filters) .list-row-container {background:white}
+ .food-desk .layout-main-section:has(.fd-filters) .list-row {background:white!important}
+ .food-desk .layout-main-section:has(.fd-filters) .list-row:hover {background:#f2f7ff!important}
+ .food-desk .layout-main-section:has(.fd-filters) .list-row-head {background:#e7eef9!important}
+ /* Keep the document number legible even when the subject includes a checkbox. */
+ .food-desk .layout-main-section:has(.fd-filters) .list-row-col[data-fieldname="name"] {min-width:13em!important}
+ .food-desk .layout-main-section:has(.fd-filters) .list-subject[data-fieldname="name"] {min-width:16em!important}
+ .food-desk .layout-main-section:has(.fd-filters) .list-row-col {margin-right:10px}
+ .food-desk .layout-main-section:has(.fd-filters) .result :is(.list-row,.list-row-head)>.level-right {
+   min-width:var(--list-right-width,76px);padding-inline:6px;background:inherit
+ }
+ .food-desk .layout-main-section:has(.fd-filters) .list-row-activity :is(.comment-count,.comment-count + .mx-2) {display:none!important}
+ .food-desk .layout-main-section:has(.fd-filters) .list-row:not(:hover) .list-row-like:not(:has(.liked)) {opacity:.5}
+ /* v16 sizes the form and sidebar from the same variable. Keep attachments and sharing available. */
+ .food-desk .layout-main:has(.fd-actions) {--form-sidebar-width:192px}
+ .food-desk .layout-main:has(.fd-actions) .layout-side-section {min-width:var(--form-sidebar-width)}
+ .food-desk .layout-main:has(.fd-actions) .form-sidebar .sidebar-section {padding:10px}
+ .food-desk .layout-main:has(.fd-actions) .form-name-copy .ellipsis {margin-right:0!important;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+ .food-desk .layout-main:has(.fd-actions) .form-stats-likes .liked-by {display:none!important}
+ .food-desk .page-container:has(.fd-has-neighbors) .page-head :is(.prev-doc,.next-doc) {display:none}
+ .food-desk .page-head .btn-primary {background:#1864db!important}
+ .food-desk .fd-has-total .form-layout:has(.fd-tools) .frappe-control[data-fieldname="scan_barcode"] {display:none!important}
+ .food-desk .fd-has-total .frappe-control[data-fieldname="remarks"] textarea {height:42px!important;min-height:30px!important}
+ .food-desk .fd-has-total .form-layout .form-section .section-body {padding-top:4px;padding-bottom:4px}
+ .food-desk .fd-has-total .form-layout .grid-row .static-area {padding:5px 7px!important}
+ .food-desk .fd-has-total .form-layout .grid-heading-row .static-area {line-height:20px}
+ .food-desk .list-row,.food-desk .list-row-head {background:#fff}
+ .food-desk .list-row:hover {background:#f7faff}
+ .food-desk .page-head .primary-action {background:#1864db!important;color:#fff!important}
+ .food-desk .page-head .primary-action svg {color:white;--icon-stroke:white}
+ .food-desk .page-body:has(.food-home) .layout-main-section-wrapper {max-width:none!important}
+ .food-desk .form-layout .form-group {margin-bottom:7px}
+ .food-desk .form-layout .form-section .section-head {padding:9px 14px 4px}
+ .food-desk .form-layout .form-column {padding:0 9px}
+ .food-desk .form-layout .form-control {height:30px;min-height:30px}
+ .food-desk .form-layout textarea.form-control {height:auto}
+ .food-desk .form-layout .control-label {font-size:12.5px;margin-bottom:3px}
+ .food-desk .form-tabs-list .nav-link {padding:9px 14px}
+ .food-desk .grid-row .data-row,.food-desk .grid-heading-row .data-row {min-height:34px!important;height:34px}
+ .food-desk .grid-row .row-index,.food-desk .grid-row .row-check,.food-desk .grid-row .col,.food-desk .grid-row .row-open {min-height:33px!important;font-size:13px}
+ .food-desk .grid-row .static-area {padding:6px 8px!important;font-size:13px;line-height:21px}
+ .food-desk .grid-heading-row {background:#f0f5fc;color:#37516e}
+ .food-desk .list-row,.food-desk .list-row-head {height:35px!important;font-size:13px}
+ .food-desk .page-head {margin-bottom:0}
+}
+#food-quick {display:flex;align-items:center;gap:6px;min-height:42px;padding:5px 16px;border-bottom:1px solid var(--food-line);background:white;white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
+#food-quick a,#food-quick button {display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:5px 10px;border-radius:6px;color:#425979;font-size:13px;font-weight:500}
+#food-quick .quick-home,#food-quick a:hover,#food-quick button:hover {color:#145bce;background:#eaf2ff;text-decoration:none}
+#food-quick .quick-sale {color:white;background:#1864db}
+#food-quick .quick-sale:hover {color:white;background:#145bce}
+#food-quick .recent {display:flex;gap:4px;align-items:center}
+#food-quick .recent:not(:empty) {border-left:1px solid #d6deea;padding-left:10px}
+#food-quick small {color:#72829b;margin-right:4px}
+@media print {#food-quick {display:none!important}}
